@@ -240,6 +240,17 @@ service cloud.firestore {
         && d.at == request.time;
     }
 
+    // ---------- Horarios del personal ----------
+    // Todo el personal ve el horario; solo el admin agrega empleados y arma los turnos.
+    match /empleados/{id} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+    match /horarios/{weekId} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+
     // ---------- Módulos existentes (pedidos, mesas, ventas de mesas) ----------
     match /pedidos/{id} {
       allow read, write: if isActive();

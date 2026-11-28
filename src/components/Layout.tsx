@@ -17,6 +17,7 @@ import {
   User,
   UtensilsCrossed,
   Globe,
+  CalendarClock,
 } from 'lucide-react';
 import { WebOrdersWatcher } from './pedidos/WebOrdersWatcher';
 import { useActiveWebOrders, useLlamadas } from '../lib/webOrders';
@@ -36,6 +37,7 @@ const NAV = [
   { to: '/pos', label: 'POS', icon: ShoppingCart },
   { to: '/cierre-caja', label: 'Cierre Caja', icon: Landmark },
   { to: '/menu', label: 'Menú del día', icon: UtensilsCrossed },
+  { to: '/horarios', label: 'Horarios', icon: CalendarClock },
   { to: '/usuarios', label: 'Usuarios', icon: Users, adminOnly: true },
 ];
 
