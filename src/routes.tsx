@@ -14,6 +14,7 @@ import { CashClose } from "./components/pos/CashClose";
 import { Users } from "./components/pos/Users";
 import { MenuDia } from "./components/carta/MenuDia";
 import { PedidosWeb } from "./components/pedidos/PedidosWeb";
+import { Horarios } from "./components/horarios/Horarios";
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
       { path: "usuarios", Component: Users },
       { path: "menu", Component: MenuDia },
       { path: "pedidos-web", Component: PedidosWeb },
+      { path: "horarios", Component: Horarios },
     ],
   },
 ]);

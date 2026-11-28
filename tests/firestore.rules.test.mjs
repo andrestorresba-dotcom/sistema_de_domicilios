@@ -187,6 +187,18 @@ await t('cajero ve y atiende la llamada', async () => {
   await assertSucceeds(deleteDoc(doc(caj, 'llamadas/5')));
 });
 
+// --- Horarios del personal ---
+await t('admin agrega un empleado', () => assertSucceeds(setDoc(doc(admin, 'empleados/e1'), { nombre: 'Luis', area: 'domiciliarios', activo: true })));
+await t('admin arma el horario de la semana', () =>
+  assertSucceeds(setDoc(doc(admin, 'horarios/2026-11-23'), { turnos: { e1: { 0: { inicio: '08:00', fin: '16:00' } } } })));
+await t('cajero ve empleados y horario', async () => {
+  await assertSucceeds(getDoc(doc(caj, 'empleados/e1')));
+  await assertSucceeds(getDoc(doc(caj, 'horarios/2026-11-23')));
+});
+await t('cajero NO cambia el horario', () => assertFails(setDoc(doc(caj, 'horarios/2026-11-23'), { turnos: {} })));
+await t('cajero NO agrega empleados', () => assertFails(setDoc(doc(caj, 'empleados/e2'), { nombre: 'X', area: 'cocina', activo: true })));
+await t('cliente sin sesión NO ve el horario', () => assertFails(getDoc(doc(anon, 'horarios/2026-11-23'))));
+
 console.log(`\n${pass} pasaron, ${fail} fallaron`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

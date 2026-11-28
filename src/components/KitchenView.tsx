@@ -3,11 +3,15 @@ import { orderStore, getFormattedTime } from '../lib/orderStore';
 import { ChefHat, Check, Truck } from 'lucide-react';
 import { PrintTicket } from './PrintTicket';
 import { useState } from 'react';
+import { useEmpleados } from '../lib/horarios';
 
 export function KitchenView() {
   const orders = useOrders();
   const activeOrders = orders.filter(o => o.status === 'pending' || o.status === 'preparing');
   const [deliveryPersons, setDeliveryPersons] = useState<Record<string, string>>({});
+  // Domiciliarios registrados en Horarios, como sugerencias al escribir el nombre
+  const { empleados } = useEmpleados();
+  const domiciliarios = empleados.filter(e => e.activo && e.area === 'domiciliarios');
 
   const handleMarkReady = (orderId: string) => {
     orderStore.updateOrderStatus(orderId, 'preparing');
@@ -41,6 +45,12 @@ export function KitchenView() {
             {activeOrders.length} pedido(s) activo(s)
           </p>
         </div>
+
+        <datalist id="lista-domiciliarios">
+          {domiciliarios.map(d => (
+            <option key={d.id} value={d.nombre} />
+          ))}
+        </datalist>
 
         {/* Orders Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -109,6 +119,7 @@ export function KitchenView() {
                       value={deliveryPersons[order.id] || order.deliveryPerson || ''}
                       onChange={(e) => handleDeliveryPersonChange(order.id, e.target.value)}
                       placeholder="Nombre del domiciliario"
+                      list="lista-domiciliarios"
                       className="w-full px-4 py-3 bg-gray-900 border-2 border-gray-700 rounded-lg text-white placeholder-gray-500 focus:border-amber-400 focus:outline-none text-base"
                     />
                   </div>
